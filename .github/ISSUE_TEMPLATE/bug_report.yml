@@ -1,0 +1,75 @@
+name: Bug report
+description: Something broke or looks wrong while playing with More Players.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the game also works for you **without** the mod before filing; bugs in the base game belong with the developer, not here.
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: Shown in `BepInEx\LogOutput.log` on the "More Players" line, or the zip you downloaded.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Were you the host or a guest?
+      options:
+        - Host
+        - Guest
+    validations:
+      required: true
+  - type: dropdown
+    id: players
+    attributes:
+      label: How many players were in the lobby?
+      options:
+        - "2"
+        - "3"
+        - "4"
+        - "5 or more"
+    validations:
+      required: true
+  - type: dropdown
+    id: everyone-modded
+    attributes:
+      label: Did everyone have the mod installed?
+      description: Some fixes only work when every player has the mod (held items, cursors, flashlights, someone leaving).
+      options:
+        - Yes, everyone
+        - Only the host
+        - Some players
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Level or scene
+      placeholder: "Level 3 (carts), the lobby, a look-around scene..."
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, what happened instead, and how to make it happen again if you know.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: |
+        Drag and drop `BepInEx\LogOutput.log` from your game folder into this box (right after the bug happens, before restarting the game).
+        In Steam: right-click Jeffrey Eggstein → Manage → Browse local files.
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version or update date (if you know it)
