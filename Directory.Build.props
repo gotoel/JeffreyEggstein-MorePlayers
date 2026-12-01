@@ -1,0 +1,19 @@
+<Project>
+  <!-- Shared settings for every project in this repo. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- BepInEx and Unity reference packages live on the BepInEx feed. -->
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
+    <!-- The game is built with Unity 6000.5.0 (Unity 6.5). -->
+    <UnityVersion>6000.5.0</UnityVersion>
+  </PropertyGroup>
+</Project>

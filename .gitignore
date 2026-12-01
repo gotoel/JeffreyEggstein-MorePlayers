@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.user
+*.suo
+# Never commit the game's own files
+**/Managed/
+Assembly-CSharp*.dll
+Photon*.dll

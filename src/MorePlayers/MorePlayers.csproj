@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The mod itself. Builds to EggsteinMorePlayers.dll.
+
+    By default it compiles against the reference stubs in src/Stubs, so no game files are needed.
+    To compile against your own copy of the game instead, pass its folder:
+      dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Jeffrey Eggstein"
+  -->
+  <PropertyGroup>
+    <AssemblyName>EggsteinMorePlayers</AssemblyName>
+    <RootNamespace>EggsteinMorePlayers</RootNamespace>
+    <ManagedDir Condition="'$(GameDir)' != ''">$(GameDir)/Jeffrey Eggstein_Data/Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="UnityEngine.Modules" Version="$(UnityVersion)" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Default: reference stubs (never copied to the output, never shipped). -->
+  <ItemGroup Condition="'$(GameDir)' == ''">
+    <ProjectReference Include="../Stubs/Game/Game.Stubs.csproj" Private="false" />
+    <ProjectReference Include="../Stubs/PhotonPun/PhotonPun.Stubs.csproj" Private="false" />
+    <ProjectReference Include="../Stubs/PhotonRealtime/PhotonRealtime.Stubs.csproj" Private="false" />
+  </ItemGroup>
+
+  <!-- Optional: the real game DLLs. -->
+  <ItemGroup Condition="'$(GameDir)' != ''">
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="PhotonUnityNetworking" HintPath="$(ManagedDir)/PhotonUnityNetworking.dll" Private="false" />
+    <Reference Include="PhotonRealtime" HintPath="$(ManagedDir)/PhotonRealtime.dll" Private="false" />
+  </ItemGroup>
+</Project>

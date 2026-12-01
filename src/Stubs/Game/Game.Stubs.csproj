@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reference stub named like the game's Assembly-CSharp.dll. Compile-time only, never shipped. -->
+  <PropertyGroup>
+    <AssemblyName>Assembly-CSharp</AssemblyName>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="UnityEngine.Modules" Version="$(UnityVersion)" IncludeAssets="compile" PrivateAssets="all" />
+    <ProjectReference Include="../PhotonPun/PhotonPun.Stubs.csproj" />
+    <ProjectReference Include="../PhotonRealtime/PhotonRealtime.Stubs.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,56 @@
+name: Build
+
+# Every push and pull request: build the mod, check it, and upload the zips as a test download.
+# Pushing a version tag (e.g. v1.1.0): also publish a GitHub Release with the zips attached.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to create releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Read mod version from Plugin.cs
+        id: ver
+        run: echo "version=$(grep -oP 'VERSION = "\K[0-9.]+' src/MorePlayers/Plugin.cs)" >> "$GITHUB_OUTPUT"
+
+      - name: Make sure the tag matches the mod version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v${{ steps.ver.outputs.version }}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match VERSION ${{ steps.ver.outputs.version }} in src/MorePlayers/Plugin.cs"
+            exit 1
+          fi
+
+      - name: Build
+        run: dotnet build src/MorePlayers/MorePlayers.csproj -c Release
+
+      - name: Package
+        run: bash build/package.sh "${{ steps.ver.outputs.version }}"
+
+      - name: Upload test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: MorePlayers-v${{ steps.ver.outputs.version }}-build${{ github.run_number }}
+          path: dist/*.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "More Players $GITHUB_REF_NAME" \
+            --notes-file dist/release-notes.md
