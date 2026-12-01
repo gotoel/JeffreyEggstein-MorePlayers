@@ -2,13 +2,13 @@
 
 Play **Jeffrey Eggstein** with **4 friends or more** instead of just 2.
 
-[**⬇ Download the latest version**](https://github.com/{{OWNER}}/{{REPO}}/releases/latest)
+[**⬇ Download the latest version**](https://github.com/gotoel/JeffreyEggstein-MorePlayers/releases/latest)
 
 ---
 
 ## Install (2 minutes)
 
-1. **Download** `JeffreyEggstein-MorePlayers-vX.X.X.zip` from the [latest release](https://github.com/{{OWNER}}/{{REPO}}/releases/latest).
+1. **Download** `JeffreyEggstein-MorePlayers-vX.X.X.zip` from the [latest release](https://github.com/gotoel/JeffreyEggstein-MorePlayers/releases/latest).
    *(Ignore the one that says `plugin-only` unless you already use other mods.)*
 2. In **Steam**, right-click **Jeffrey Eggstein** → **Manage** → **Browse local files**.
 3. **Extract everything** from the zip into that folder (the one with `Jeffrey Eggstein.exe` in it).
@@ -82,7 +82,7 @@ To just turn the mod off for a while, delete `BepInEx\plugins\EggsteinMorePlayer
 
 ## Problems?
 
-[Open an issue](https://github.com/{{OWNER}}/{{REPO}}/issues) and attach `BepInEx\LogOutput.log` from your game folder. It helps to mention:
+[Open an issue](https://github.com/gotoel/JeffreyEggstein-MorePlayers/issues) and attach `BepInEx\LogOutput.log` from your game folder. It helps to mention:
 
 - whether you were the host or a guest
 - how many players there were
