@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- dotnet run --project tools/ApiCheck -- <EggsteinMorePlayers.dll> "<game folder>" -->
+  <!-- Usage: see docs/DEVELOPING.md ("After a game update"). Pass the mod DLL, then the game folder. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
